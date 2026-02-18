@@ -1,143 +1,129 @@
 # ============================================================================
-
 # Airspace Safety Configuration
-
+#
 # Defines minimum safe airspace requirements per aircraft model.
-
-# 
-
+#
 # Each aircraft entry specifies:
-
-# shape:       “circle” or “rectangle”
-
-# radius_m:    (circle only) minimum radius in meters
-
-# length_m:    (rectangle only) length in meters
-
-# width_m:     (rectangle only) width in meters
-
-# description: human-readable description
-
-# group:       UAS group classification (1-5)
-
-# notes:       optional operational notes
-
-# 
-
+#   shape:       "circle" or "rectangle"
+#   radius_m:    (circle only) minimum radius in meters
+#   length_m:    (rectangle only) length in meters
+#   width_m:     (rectangle only) width in meters
+#   description: human-readable description
+#   group:       UAS group classification (1-5)
+#   notes:       optional operational notes
+#
 # Default inset (inner cordon buffer) can be specified per-model or globally.
-
 # ============================================================================
 
 # Global defaults
-
 defaults:
-inset_m: 50              # Default inner cordon buffer if not overridden by CLI
-angle_step_deg: 1.0      # Rectangle rotation search step (degrees)
+  inset_m: 50             # Default inner cordon buffer if not overridden by CLI
+  angle_step_deg: 1.0     # Rectangle rotation search step (degrees)
 
 aircraft:
 
-# — Group 5 UAS —
+  # --- Group 5 UAS ---
 
-MQ-9_Reaper:
-description: “General Atomics MQ-9 Reaper - Group 5 MALE UAS”
-group: 5
-shape: rectangle
-length_m: 5000
-width_m: 3000
-notes: >
-Large operational footprint for extended ISR patterns.
-Rectangle allows long racetrack orbits along the length axis.
+  MQ-9_Reaper:
+    description: "General Atomics MQ-9 Reaper - Group 5 MALE UAS"
+    group: 5
+    shape: rectangle
+    length_m: 5000
+    width_m: 3000
+    notes: >
+      Large operational footprint for extended ISR patterns.
+      Rectangle allows long racetrack orbits along the length axis.
 
-MQ-1C_Gray_Eagle:
-description: “General Atomics MQ-1C Gray Eagle - Group 5 UAS”
-group: 5
-shape: rectangle
-length_m: 4000
-width_m: 2500
-notes: “Extended endurance ISR platform, similar requirements to MQ-9.”
+  MQ-1C_Gray_Eagle:
+    description: "General Atomics MQ-1C Gray Eagle - Group 5 UAS"
+    group: 5
+    shape: rectangle
+    length_m: 4000
+    width_m: 2500
+    notes: "Extended endurance ISR platform, similar requirements to MQ-9."
 
-# — Group 4 UAS —
+  # --- Group 4 UAS ---
 
-ScanEagle:
-description: “Insitu ScanEagle - Group 4 small tactical UAS”
-group: 4
-shape: rectangle
-length_m: 2000
-width_m: 1000
-notes: >
-Catapult launched, skyhook recovery. Needs elongated airspace
-for launch/recovery pattern alignment.
+  ScanEagle:
+    description: "Insitu ScanEagle - Group 4 small tactical UAS"
+    group: 4
+    shape: rectangle
+    length_m: 2000
+    width_m: 1000
+    notes: >
+      Catapult launched, skyhook recovery. Needs elongated airspace
+      for launch/recovery pattern alignment.
 
-RQ-7_Shadow:
-description: “AAI RQ-7 Shadow - Group 4 tactical UAS”
-group: 4
-shape: rectangle
-length_m: 3000
-width_m: 1500
-notes: “Runway launched, requires approach/departure corridors.”
+  RQ-7_Shadow:
+    description: "AAI RQ-7 Shadow - Group 4 tactical UAS"
+    group: 4
+    shape: rectangle
+    length_m: 3000
+    width_m: 1500
+    notes: "Runway launched, requires approach/departure corridors."
 
-# — Group 3 UAS —
+  # --- Group 3 UAS ---
 
-RQ-21_Blackjack:
-description: “Insitu RQ-21A Blackjack - Group 3 STUAS”
-group: 3
-shape: rectangle
-length_m: 1500
-width_m: 800
-notes: “Pneumatic launcher, skyhook recovery.”
+  RQ-21_Blackjack:
+    description: "Insitu RQ-21A Blackjack - Group 3 STUAS"
+    group: 3
+    shape: rectangle
+    length_m: 1500
+    width_m: 800
+    notes: "Pneumatic launcher, skyhook recovery."
 
-# — Group 2 UAS —
+  # --- Group 2 UAS ---
 
-RQ-20_Puma:
-description: “AeroVironment RQ-20 Puma AE - Group 2 small UAS”
-group: 2
-shape: circle
-radius_m: 500
-notes: “Hand launched, deep stall recovery. Circular airspace sufficient.”
+  RQ-20_Puma:
+    description: "AeroVironment RQ-20 Puma AE - Group 2 small UAS"
+    group: 2
+    shape: circle
+    radius_m: 500
+    notes: "Hand launched, deep stall recovery. Circular airspace sufficient."
 
-Coyote:
-description: “Raytheon/L3 Coyote - Group 2 expendable UAS”
-group: 2
-shape: circle
-radius_m: 400
-notes: “Tube launched, expendable. Moderate airspace for test patterns.”
+  Coyote:
+    description: "Raytheon/L3 Coyote - Group 2 expendable UAS"
+    group: 2
+    shape: circle
+    radius_m: 400
+    notes: "Tube launched, expendable. Moderate airspace for test patterns."
 
-# — Group 1 UAS —
+  # --- Group 1 UAS ---
 
-RQ-11_Raven:
-description: “AeroVironment RQ-11 Raven - Group 1 SUAS”
-group: 1
-shape: circle
-radius_m: 300
-notes: “Hand launched, compact operational radius.”
+  RQ-11_Raven:
+    description: "AeroVironment RQ-11 Raven - Group 1 SUAS"
+    group: 1
+    shape: circle
+    radius_m: 300
+    notes: "Hand launched, compact operational radius."
 
-Skydio_X10:
-description: “Skydio X10 - Group 1 sUAS / quadrotor”
-group: 1
-shape: circle
-radius_m: 150
-notes: “Autonomous VTOL, tight operational radius.”
+  Skydio_X10:
+    description: "Skydio X10 - Group 1 sUAS / quadrotor"
+    group: 1
+    shape: circle
+    radius_m: 150
+    notes: "Autonomous VTOL, tight operational radius."
 
-DJI_M300:
-description: “DJI Matrice 300 RTK - Group 1 multirotor”
-group: 1
-shape: circle
-radius_m: 200
-notes: “Commercial multirotor, moderate flight envelope.”
+  DJI_M300:
+    description: "DJI Matrice 300 RTK - Group 1 multirotor"
+    group: 1
+    shape: circle
+    radius_m: 200
+    notes: "Commercial multirotor, moderate flight envelope."
 
-# — Custom / swarm entries —
+  # --- Custom / swarm entries ---
 
-Coyote_Swarm_6:
-description: “6-ship Coyote swarm formation”
-group: 2
-shape: circle
-radius_m: 800
-notes: “Swarm spacing requires larger airspace than single vehicle.”
+  Coyote_Swarm_6:
+    description: "6-ship Coyote swarm formation"
+    group: 2
+    shape: circle
+    radius_m: 800
+    notes: "Swarm spacing requires larger airspace than single vehicle."
 
-Generic_FW_Test:
-description: “Generic fixed-wing test article, racetrack pattern”
-group: 3
-shape: rectangle
-length_m: 2500
-width_m: 1200
-notes: “Conservative sizing for unknown fixed-wing test articles.”
+  Generic_FW_Test:
+    description: "Generic fixed-wing test article, racetrack pattern"
+    group: 3
+    shape: rectangle
+    length_m: 2500
+    width_m: 1200
+    notes: "Conservative sizing for unknown fixed-wing test articles."
